@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Featured Products</h2>
+<div style="text-align:center; margin:20px 0;">
+    <a href="{% url 'products_index' %}" 
+       style="padding:10px 20px; background-color:#007bff; color:white; border-radius:5px; text-decoration:none; font-weight:bold;">
+        Shop Now
+    </a>
+</div>
+
+<div class="products">
+    {% for product in products %}
+        <div class="product-card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% endif %}
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description|truncatewords:15 }}</p>
+            <p class="price">${{ product.price }}</p>
+            <button>Add to Cart</button>
+
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
