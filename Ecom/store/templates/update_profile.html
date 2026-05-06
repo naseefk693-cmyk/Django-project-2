@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h2>Update Your Profile</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <label>Phone Number:</label>
+        <input type="text" name="phone_number" value="{{ profile.phone_number }}">
+        
+        <label>Address:</label>
+        <textarea name="address">{{ profile.address }}</textarea>
+        
+        <button type="submit">Save Changes</button>
+    </form>
+</div>
+{% endblock %}
